@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brzask Barbers · Warszawa</title>
+  <meta name="description" content="Barber na Mokotowie. Strzyżenie, broda i golenie brzytwą. Rezerwacja online.">
+  <meta name="theme-color" content="#0a2621">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="ui.skip">Przejdź do treści</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="Brzask Barbers">
+        <span class="brand__neon">Brzask</span>
+        <span class="brand__sub">barbers</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Menu">
+        <a href="#cennik" data-i18n="nav.services">Cennik</a>
+        <a href="#barberzy" data-i18n="nav.barbers">Barberzy</a>
+        <a href="#rezerwacja" data-i18n="nav.booking">Rezerwacja</a>
+        <a href="#kontakt" data-i18n="nav.visit">Kontakt</a>
+      </nav>
+
+      <div class="topbar__tools">
+        <div class="langs" role="group" aria-label="Język / Language">
+          <button type="button" data-lang="pl">PL</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ru">RU</button>
+        </div>
+        <a class="btn btn--neon btn--small topbar__cta" href="#rezerwacja" data-i18n="cta">Zarezerwuj wizytę</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+          <span class="sr" data-i18n="ui.menu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__wall" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <p class="status" id="status" aria-live="polite"></p>
+        <h1 class="hero__sign">
+          <span class="neon" data-text="Brzask">Brzask</span>
+          <span class="hero__plate" data-i18n="hero.plate">barber shop na Mokotowie</span>
+        </h1>
+        <p class="hero__lead" data-i18n="hero.lead">Barber na Mokotowie. Strzyżenie, broda i golenie brzytwą w spokojnym tempie i bez czekania w kolejce.</p>
+        <div class="hero__actions">
+          <a class="btn btn--neon" href="#rezerwacja" data-i18n="cta">Zarezerwuj wizytę</a>
+          <a class="btn btn--ghost" href="#cennik" data-i18n="hero.prices">Zobacz cennik</a>
+        </div>
+      </div>
+      <div class="pole" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="section section--light" id="cennik">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 data-i18n="services.title">Cennik</h2>
+          <p data-i18n="services.lead">Każda usługa obejmuje mycie głowy, stylizację i krótką konsultację. Płacisz na miejscu.</p>
+        </div>
+        <ul class="menu" id="services"></ul>
+      </div>
+    </section>
+
+    <section class="section section--tile" id="barberzy">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 data-i18n="barbers.title">Barberzy</h2>
+          <p data-i18n="barbers.lead">Trzy osoby, trzy specjalności. Wybierz kogoś konkretnego albo pierwszy wolny termin.</p>
+        </div>
+        <div class="crew" id="barbers"></div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="rezerwacja">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 data-i18n="booking.title">Rezerwacja online</h2>
+          <p data-i18n="booking.lead">Cztery kroki i gotowe. Potwierdzenie zobaczysz od razu.</p>
+        </div>
+
+        <div class="booking" id="booking">
+          <div class="booking__main">
+            <ol class="steps" id="steps"></ol>
+            <div class="panel" id="panel" tabindex="-1"></div>
+            <div class="booking__nav" id="bookingNav">
+              <button type="button" class="btn btn--line" id="backBtn" data-i18n="booking.back">Wstecz</button>
+              <button type="button" class="btn btn--dark" id="nextBtn" data-i18n="booking.next">Dalej</button>
+            </div>
+          </div>
+
+          <aside class="ticket" id="ticket" aria-live="polite"></aside>
+        </div>
+
+        <div class="mine" id="mine" hidden>
+          <h3 data-i18n="booking.mine">Twoje wizyty</h3>
+          <ul id="mineList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="opinie">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 data-i18n="reviews.title">Opinie klientów</h2>
+        </div>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="kontakt">
+      <div class="wrap visit">
+        <div class="visit__info">
+          <h2 data-i18n="visit.title">Jak do nas trafić</h2>
+          <dl class="facts">
+            <div>
+              <dt data-i18n="visit.addressLabel">Adres</dt>
+              <dd>
+                <span data-i18n="visit.address">ul. Przykładowa 7, 02-001 Warszawa</span>
+                <small data-i18n="visit.near">5 minut pieszo od metra Pole Mokotowskie</small>
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="visit.phoneLabel">Telefon</dt>
+              <dd><a href="tel:+48220000000">+48 22 000 00 00</a></dd>
+            </div>
+          </dl>
+          <h3 data-i18n="visit.hours">Godziny otwarcia</h3>
+          <table class="hours" id="hours"></table>
+        </div>
+
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pole+Mokotowskie+Warszawa" target="_blank" rel="noopener">
+          <span class="map__street map__street--a"></span>
+          <span class="map__street map__street--b"></span>
+          <span class="map__street map__street--c"></span>
+          <span class="map__park"></span>
+          <span class="map__pin" aria-hidden="true"></span>
+          <span class="map__label" data-i18n="visit.map">Otwórz w Mapach Google</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--tile" id="faq">
+      <div class="wrap wrap--narrow">
+        <div class="section__head">
+          <h2 data-i18n="faq.title">Częste pytania</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="#top" aria-label="Brzask Barbers">
+        <span class="brand__neon">Brzask</span>
+        <span class="brand__sub">barbers</span>
+      </a>
+      <p data-i18n="footer.concept">Projekt koncepcyjny. Brzask Barbers to fikcyjna marka, a rezerwacje zapisują się wyłącznie w Twojej przeglądarce.</p>
+      <p class="footer__made"><span data-i18n="footer.made">Projekt i kod</span>: <a href="https://github.com/vadzim-dev">Vadzim</a></p>
+    </div>
+  </footer>
+
+  <div class="dock" id="dock">
+    <a class="btn btn--neon" href="#rezerwacja" data-i18n="cta">Zarezerwuj wizytę</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
